@@ -148,17 +148,18 @@ Proof.
                              (All C are D)) ⊢ (All A are C)).
   {
     apply D_Trans with B.
+    - apply D_Axiom. 
+      apply Add_intro1. apply Add_intro1.
+      apply In_singleton.
     - apply D_Axiom.
-      red. left. left. red. reflexivity.
-    - apply D_Axiom.
-      red. left. right. red. reflexivity.
+      apply Add_intro1. apply Add_intro2.
   }
 
   (* 然后用 All A are C 和 All C are D 得到 All A are D *)
   apply D_Trans with C.
   - exact H_AC.
   - apply D_Axiom.
-    red. right. red. reflexivity.
+    apply Add_intro2.
 Qed.
 
 (** 反身性在任何上下文中都成立 *)
@@ -208,10 +209,10 @@ Proof.
   intros x H_x_in_A.
 
   assert (H_AB : M ⊨ (All A are B)).
-  { apply H_sat. red. left. red. reflexivity. }
+  { apply H_sat. apply Add_intro1. apply In_singleton. }
 
   assert (H_BC : M ⊨ (All B are C)).
-  { apply H_sat. red. right. red. reflexivity. }
+  { apply H_sat. apply Add_intro2. }
 
   simpl in H_AB, H_BC.
   unfold Included in *.
