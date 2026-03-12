@@ -7,7 +7,7 @@ From Stdlib Require Import Sets.Ensembles.
 From Stdlib Require Import Sets.Powerset_facts.
 From Stdlib Require Import Logic.Classical_Prop.
 
-Module AristotleLogic.
+Module L_all.
 
 (** * 1. 形式语言 (Formal Language) *)
 
@@ -166,3 +166,5 @@ Proof.
 Qed.
 
 Print completeness.
+
+End L_all.
